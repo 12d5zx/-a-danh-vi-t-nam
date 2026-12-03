@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dấu Ấn Việt — Hành Trình Di Sản & Vẻ Đẹp Tinh Tế</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Be Vietnam Pro (Clean Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F9F6F0',       /* Nền chính màu giấy dó / kem ấm */
+                        sand: '#EFECE6',        /* Nền phụ màu be nhạt */
+                        charcoal: '#2C2926',    /* Chữ chính màu nâu than trầm */
+                        muted: '#6E6860',       /* Chữ phụ màu nâu xám dịu */
+                        terracotta: '#B87352',  /* Điểm nhấn màu đất nung */
+                        moss: '#4A5D4E',        /* Điểm nhấn phụ xanh rêu trầm */
+                        borderWarm: '#E2DCD2'   /* Đường viền mảnh tinh tế */
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widestPlus: '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Minimalist Enhancements -->
+    <style>
+        body {
+            background-color: #F9F6F0;
+            color: #2C2926;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Hiệu ứng hiện dần nhẹ nhàng khi cuộn */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CEC2;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B87352;
+        }
+
+        /* Hiệu ứng gạch chân thanh lịch */
+        .editorial-link {
+            position: relative;
+        }
+        .editorial-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -3px;
+            left: 0;
+            background-color: #B87352;
+            transition: width 0.35s ease;
+        }
+        .editorial-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="selection:bg-terracotta/20 selection:text-charcoal">
+
+    <!-- ================= NAVBAR ================= -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 bg-paper/90 backdrop-blur-md border-b border-borderWarm/60">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="w-8 h-8 rounded-full border border-terracotta/50 flex items-center justify-center text-terracotta font-serif italic text-lg group-hover:bg-terracotta group-hover:text-paper transition-colors duration-300">
+                    V
+                </span>
+                <div>
+                    <span class="font-serif text-2xl sm:text-[26px] font-semibold tracking-wide text-charcoal block leading-none">
+                        Dấu Ấn Việt
+                    </span>
+                    <span class="text-[10px] uppercase tracking-widestPlus text-muted block mt-0.5">
+                        Di Sản & Tâm Hồn
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-10 text-sm font-normal text-charcoal/85">
+                <a href="#diem-den" class="editorial-link hover:text-terracotta transition-colors">Điểm đến</a>
+                <a href="#cau-chuyen" class="editorial-link hover:text-terracotta transition-colors">Câu chuyện</a>
+                <a href="#trai-nghiem" class="editorial-link hover:text-terracotta transition-colors">Trải nghiệm</a>
+                <a href="#hanh-trinh" class="editorial-link hover:text-terracotta transition-colors">Hành trình gợi ý</a>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="hidden sm:flex items-center">
+                <a href="#diem-den" class="px-5 py-2.5 rounded-full border border-charcoal/25 text-xs uppercase tracking-widest hover:border-terracotta hover:bg-terracotta hover:text-paper transition-all duration-300">
+                    Khám phá ngay
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-sand transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h10"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-borderWarm px-6 py-6 space-y-4">
+            <a href="#diem-den" class="block text-base font-serif text-xl text-charcoal hover:text-terracotta">Điểm đến</a>
+            <a href="#cau-chuyen" class="block text-base font-serif text-xl text-charcoal hover:text-terracotta">Câu chuyện</a>
+            <a href="#trai-nghiem" class="block text-base font-serif text-xl text-charcoal hover:text-terracotta">Trải nghiệm</a>
+            <a href="#hanh-trinh" class="block text-base font-serif text-xl text-charcoal hover:text-terracotta">Hành trình gợi ý</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-6 sm:px-10 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Typography Content -->
+            <div class="lg:col-span-5 space-y-7 reveal active">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sand border border-borderWarm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                    <span class="text-xs uppercase tracking-widest text-muted font-medium">Tuyển tập vẻ đẹp Việt Nam</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-medium leading-[1.12] text-charcoal">
+                    Nơi thời gian <br>
+                    <span class="italic font-normal text-terracotta">lắng đọng</span> trên <br>
+                    từng nếp đất quê.
+                </h1>
+
+                <p class="text-muted text-base sm:text-lg font-light leading-relaxed max-w-md">
+                    Từ sương mù bảng lảng nơi rẻo cao Tây Bắc, nét trầm mặc kinh kỳ xứ Huế đến tiếng sóng vỗ dịu dàng vùng biển phương Nam — mỗi vùng đất đều giữ một nhịp thở riêng đang chờ bạn lắng nghe.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center gap-4">
+                    <a href="#diem-den" class="px-7 py-3.5 rounded-full bg-charcoal text-paper text-sm tracking-wide hover:bg-terracotta transition-colors duration-300 shadow-sm">
+                        Bắt đầu hành trình
+                    </a>
+                    <a href="#cau-chuyen" class="px-6 py-3.5 rounded-full bg-transparent text-charcoal text-sm hover:text-terracotta transition-colors flex items-center gap-2">
+                        <span>Đọc lời tựa</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Minimal Stats -->
+                <div class="pt-6 border-t border-borderWarm grid grid-cols-3 gap-4 max-w-sm">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">03</p>
+                        <p class="text-xs text-muted mt-0.5">Miền di sản</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">08+</p>
+                        <p class="text-xs text-muted mt-0.5">Danh thắng tiêu biểu</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">4.000</p>
+                        <p class="text-xs text-muted mt-0.5">Năm văn hiến</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Editorial Image Frame -->
+            <div class="lg:col-span-7 reveal active">
+                <div class="relative rounded-3xl overflow-hidden bg-sand shadow-lg aspect-[4/3] sm:aspect-[16/11]">
+                    <img 
+                        src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=85" 
+                        alt="Vịnh Hạ Long buổi sớm mai thanh bình" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/1200x800/EFECE6/2C2926?text=V%E1%BB%8Bnh+H%E1%BA%A1+Long+-+Vi%E1%BB%87t+Nam';"
+                        class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-1000"
+                    >
+                    <!-- Subtle Caption Badge -->
+                    <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-paper/90 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-borderWarm/80 max-w-xs">
+                        <p class="text-[11px] uppercase tracking-widest text-terracotta font-medium">Kỳ quan thiên nhiên</p>
+                        <p class="font-serif text-lg font-medium text-charcoal mt-0.5">Vịnh Hạ Long, Quảng Ninh</p>
+                        <p class="text-xs text-muted font-light mt-0.5">Bức tranh thủy mặc giữa làn nước ngọc bích.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CULTURAL QUOTE / STORY SECTION ================= -->
+    <section id="cau-chuyen" class="py-16 sm:py-24 bg-sand/70 border-y border-borderWarm">
+        <div class="max-w-4xl mx-auto px-6 sm:px-10 text-center reveal">
+            <span class="text-terracotta font-serif text-4xl leading-none block mb-4">“</span>
+            <blockquote class="font-serif text-2xl sm:text-4xl italic font-normal text-charcoal leading-relaxed">
+                Đi qua những miền đất Việt Nam không chỉ là ngắm nhìn non nước hữu tình, mà là trở về với sự bình yên mộc mạc trong từng nụ cười, chén trà ấm và nếp nhà xưa cũ.
+            </blockquote>
+            <div class="mt-7 flex items-center justify-center gap-3">
+                <span class="w-8 h-[1px] bg-terracotta/60"></span>
+                <span class="text-xs uppercase tracking-widestPlus text-muted">Ghi chép Lữ hành • Dấu Ấn Việt</span>
+                <span class="w-8 h-[1px] bg-terracotta/60"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DESTINATIONS SHOWCASE ================= -->
+    <section id="diem-den" class="py-20 sm:py-28 px-6 sm:px-10 max-w-7xl mx-auto">
+        <!-- Section Header & Region Filter -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 reveal">
+            <div class="max-w-xl">
+                <span class="text-xs uppercase tracking-widestPlus text-terracotta font-medium">Bản đồ cảm xúc</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal mt-2 leading-tight">
+                    Những miền nhớ dọc dải đất hình chữ S
+                </h2>
+                <p class="text-muted text-sm sm:text-base font-light mt-3">
+                    Chọn một vùng miền để khám phá câu chuyện văn hóa, thời điểm lý tưởng và hương vị đặc trưng của từng điểm đến.
+                </p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div id="filter-container" class="flex flex-wrap items-center gap-2.5">
+                <button data-region="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all duration-300 bg-charcoal text-paper shadow-sm">
+                    Tất cả (08)
+                </button>
+                <button data-region="bac" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all duration-300 bg-sand text-charcoal hover:bg-terracotta/15">
+                    Miền Bắc
+                </button>
+                <button data-region="trung" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all duration-300 bg-sand text-charcoal hover:bg-terracotta/15">
+                    Miền Trung
+                </button>
+                <button data-region="nam" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all duration-300 bg-sand text-charcoal hover:bg-terracotta/15">
+                    Miền Nam
+                </button>
+            </div>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10 sm:gap-12">
+            <!-- Cards will be dynamically injected via JavaScript for clean state management -->
+        </div>
+    </section>
+
+    <!-- ================= CURATED EXPERIENCES SECTION ================= -->
+    <section id="trai-nghiem" class="py-20 sm:py-28 bg-sand/60 border-t border-borderWarm">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs uppercase tracking-widestPlus text-moss font-medium">Chậm lại để cảm nhận</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal mt-2">
+                    Nhịp sống & Trải nghiệm bản địa
+                </h2>
+                <p class="text-muted text-sm sm:text-base font-light mt-3">
+                    Vẻ đẹp của Việt Nam nằm ở những điều giản dị nhất — nơi du khách không chỉ ghé thăm mà được sống cùng hơi thở văn hóa địa phương.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-paper p-8 sm:p-10 rounded-3xl border border-borderWarm reveal hover:border-terracotta/40 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-terracotta mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-muted">01 • Buổi sớm</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-2 mb-3">Thức giấc cùng sương mai</h3>
+                    <p class="text-muted text-sm font-light leading-relaxed">
+                        Thưởng thức tách cà phê phin nhỏ giọt bên góc phố cổ Hà Nội hoặc đón bình minh trên thuyền gỗ giữa vịnh đá vôi tĩnh lặng.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-paper p-8 sm:p-10 rounded-3xl border border-borderWarm reveal hover:border-terracotta/40 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-moss mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-muted">02 • Tinh hoa</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-2 mb-3">Làng nghề & Di sản thủ công</h3>
+                    <p class="text-muted text-sm font-light leading-relaxed">
+                        Chạm tay vào đất sét làng gốm Thanh Hà, dệt thổ cẩm cùng đồng bào vùng cao Sa Pa hay tự tay làm chiếc đèn lồng lụa Hội An.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-paper p-8 sm:p-10 rounded-3xl border border-borderWarm reveal hover:border-terracotta/40 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-terracotta mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-muted">03 • Hương vị</span>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mt-2 mb-3">Ẩm thực cân bằng ngũ vị</h3>
+                    <p class="text-muted text-sm font-light leading-relaxed">
+                        Từ bát phở thanh ngọt đất Bắc, mâm cơm cung đình tinh tế xứ Huế đến hương vị miệt vườn trù phú vùng sông nước Cửu Long.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GENTLE ITINERARY SUGGESTION ================= -->
+    <section id="hanh-trinh" class="py-20 sm:py-28 px-6 sm:px-10 max-w-7xl mx-auto">
+        <div class="bg-sand rounded-[2rem] p-8 sm:p-14 border border-borderWarm reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-xs uppercase tracking-widestPlus text-terracotta font-medium">Lịch trình gợi ý</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal leading-tight">
+                        Hành trình 10 ngày <br><span class="italic font-normal">“Từ Non Cao Đến Biển Ngọc”</span>
+                    </h2>
+                    <p class="text-muted text-sm sm:text-base font-light leading-relaxed">
+                        Một cung đường được sắp đặt thong thả, đủ để bạn cảm nhận trọn vẹn sự chuyển mình của thiên nhiên và chiều sâu văn hóa ba miền.
+                    </p>
+                    <div class="pt-2">
+                        <button onclick="openItineraryNote()" class="px-6 py-3 rounded-full bg-charcoal text-paper text-xs uppercase tracking-widest hover:bg-terracotta transition-colors">
+                            Lưu ghi chú hành trình
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <!-- Step 1 -->
+                    <div class="bg-paper p-5 sm:p-6 rounded-2xl border border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start sm:items-center gap-4">
+                            <span class="font-serif text-2xl italic text-terracotta font-semibold w-14 shrink-0">Ngày 1–4</span>
+                            <div>
+                                <h4 class="font-serif text-xl font-semibold text-charcoal">Hà Nội — Sa Pa — Vịnh Hạ Long</h4>
+                                <p class="text-xs sm:text-sm text-muted font-light mt-0.5">Dạo bước phố cổ, săn mây trên ruộng bậc thang và ngủ đêm giữa vịnh di sản.</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-sand text-muted self-start sm:self-center shrink-0">Miền Bắc</span>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-paper p-5 sm:p-6 rounded-2xl border border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start sm:items-center gap-4">
+                            <span class="font-serif text-2xl italic text-terracotta font-semibold w-14 shrink-0">Ngày 5–7</span>
+                            <div>
+                                <h4 class="font-serif text-xl font-semibold text-charcoal">Cố đô Huế — Phố cổ Hội An</h4>
+                                <p class="text-xs sm:text-sm text-muted font-light mt-0.5">Nghe nhã nhạc bên dòng sông Hương và thả hoa đăng dưới ánh đèn lồng phố Hội.</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-sand text-muted self-start sm:self-center shrink-0">Miền Trung</span>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-paper p-5 sm:p-6 rounded-2xl border border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start sm:items-center gap-4">
+                            <span class="font-serif text-2xl italic text-terracotta font-semibold w-14 shrink-0">Ngày 8–10</span>
+                            <div>
+                                <h4 class="font-serif text-xl font-semibold text-charcoal">Đảo Ngọc Phú Quốc & Miền Tây</h4>
+                                <p class="text-xs sm:text-sm text-muted font-light mt-0.5">Thư giãn bên bờ biển cát trắng mịn màng và đón hoàng hôn ấm áp phương Nam.</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-3 py-1 rounded-full bg-sand text-muted self-start sm:self-center shrink-0">Miền Nam</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-sand/80 border-t border-borderWarm pt-16 pb-12 px-6 sm:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-borderWarm">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full border border-terracotta/50 flex items-center justify-center text-terracotta font-serif italic text-lg">V</span>
+                        <span class="font-serif text-2xl font-semibold text-charcoal">Dấu Ấn Việt</span>
+                    </div>
+                    <p class="text-muted text-sm font-light leading-relaxed max-w-sm">
+                        Không gian tôn vinh vẻ đẹp thiên nhiên, chiều sâu văn hóa và sự hiếu khách mộc mạc của đất nước Việt Nam.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-xs uppercase tracking-widest text-charcoal font-medium">Khám phá</h4>
+                    <ul class="space-y-2 text-sm text-muted font-light">
+                        <li><a href="#diem-den" class="hover:text-terracotta transition-colors">Danh thắng 3 miền</a></li>
+                        <li><a href="#cau-chuyen" class="hover:text-terracotta transition-colors">Câu chuyện văn hóa</a></li>
+                        <li><a href="#trai-nghiem" class="hover:text-terracotta transition-colors">Trải nghiệm bản địa</a></li>
+                        <li><a href="#hanh-trinh" class="hover:text-terracotta transition-colors">Hành trình gợi ý</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-xs uppercase tracking-widest text-charcoal font-medium">Nhận thư cảm hứng</h4>
+                    <p class="text-xs text-muted font-light">Những câu chuyện nhỏ về mùa hoa, lễ hội và góc bình yên Việt Nam gửi tới bạn mỗi tháng.</p>
+                    <form onsubmit="handleSubscribe(event)" class="flex items-center gap-2 pt-1">
+                        <input type="email" id="newsletter-email" required placeholder="Địa chỉ email của bạn..." class="w-full px-4 py-2.5 rounded-full bg-paper border border-borderWarm text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:border-terracotta">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-charcoal text-paper text-xs uppercase tracking-wider hover:bg-terracotta transition-colors shrink-0">
+                            Gửi
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted font-light">
+                <p>© 2026 Dấu Ấn Việt. Thiết kế với tình yêu dành cho quê hương Việt Nam.</p>
+                <p class="font-serif italic text-sm text-charcoal/80">“Việt Nam — Vẻ đẹp bất tận”</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= DESTINATION DETAIL MODAL ================= -->
+    <div id="destination-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 bg-charcoal/50 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Content Container -->
+        <div class="relative bg-paper w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-borderWarm z-10 animate-fadeIn">
+            <!-- Close Button -->
+            <button onclick="closeModal()" aria-label="Đóng chi tiết" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-paper/90 backdrop-blur border border-borderWarm flex items-center justify-center text-charcoal hover:bg-terracotta hover:text-paper transition-colors shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Dynamic Modal Body -->
+            <div id="modal-body" class="clear-both">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CUSTOM TOAST NOTIFICATION ================= -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none">
+        <div class="bg-charcoal text-paper px-6 py-3.5 rounded-2xl shadow-lg border border-terracotta/30 flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <p id="toast-message" class="text-sm font-light"></p>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Dữ liệu các địa danh Việt Nam được biên soạn tinh tế
+        const destinations = [
+            {
+                id: 'ha-noi',
+                name: 'Thủ đô Hà Nội',
+                subtitle: 'Nghìn năm văn hiến & nét trầm mặc phố cổ',
+                region: 'bac',
+                regionLabel: 'Miền Bắc',
+                image: 'https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Những con phố rợp bóng sấu già, mặt hồ Gươm phẳng lặng buổi sớm và hương hoa sữa thoảng qua mỗi độ thu về.',
+                story: 'Hà Nội không vội vã phô trương vẻ đẹp của mình, mà lặng lẽ thấm vào lòng người qua từng mái ngói thâm nâu rêu phong, tiếng rao đêm trầm bổng và nếp sống thanh lịch của người Tràng An. Mỗi góc phố cổ đều lưu giữ một mảnh ký ức giao hòa giữa truyền thống Á Đông và kiến trúc Đông Dương cổ điển.',
+                bestTime: 'Tháng 9 – Tháng 11 (Mùa thu Hà Nội se lạnh, nắng vàng dịu nhẹ)',
+                experiences: [
+                    'Dạo bộ quanh Hồ Hoàn Kiếm và cầu Thê Húc lúc bình minh',
+                    'Thưởng thức cà phê trứng trong những căn nhà cổ trên phố Hàng Gai',
+                    'Ghé thăm Văn Miếu – Quốc Tử Giám tìm về cội nguồn hiếu học'
+                ],
+                cuisine: 'Phở bò gia truyền, Bún chả Hàng Mành, Cốm làng Vòng, Cà phê trứng.'
+            },
+            {
+                id: 'ha-long',
+                name: 'Vịnh Hạ Long',
+                subtitle: 'Kỳ quan đá vôi giữa làn nước ngọc bích',
+                region: 'bac',
+                regionLabel: 'Miền Bắc • Quảng Ninh',
+                image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Hàng nghìn đảo đá vôi sừng sững vươn lên từ mặt biển êm đềm, tạo nên bức tranh thủy mặc kỳ vĩ bậc nhất phương Đông.',
+                story: 'Theo truyền thuyết xưa, nơi đây là dấu tích của đàn rồng mẹ con hạ phàm giúp dân giữ nước, nhả châu ngọc tạo thành những bức tường thành đá vôi trùng điệp. Khi hoàng hôn buông xuống, ánh nắng nhuộm vàng những cánh buồm nâu, mang lại cảm giác bình yên tuyệt đối giữa thiên nhiên bao la.',
+                bestTime: 'Tháng 3 – Tháng 5 hoặc Tháng 9 – Tháng 11 (Trời trong, biển êm)',
+                experiences: [
+                    'Ngủ đêm trên du thuyền gỗ truyền thống giữa vịnh Bái Tử Long',
+                    'Chèo thuyền kayak xuyên qua hang Luồn khám phá tùng áng hoang sơ',
+                    'Ghé thăm làng chài Cửa Vạn tìm hiểu đời sống ngư dân trên biển'
+                ],
+                cuisine: 'Chả mực giã tay Hạ Long, Sam biển, Sá sùng nướng, Bún bề bề.'
+            },
+            {
+                id: 'sa-pa',
+                name: 'Thị trấn Sa Pa',
+                subtitle: 'Nơi gặp gỡ đất trời & những thửa ruộng bậc thang',
+                region: 'bac',
+                regionLabel: 'Miền Bắc • Lào Cai',
+                image: 'https://images.unsplash.com/photo-1570366583862-f91883984fde?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Ẩn hiện trong làn mây trắng bồng bềnh dưới chân đỉnh Fansipan, Sa Pa quyến rũ bởi sắc vàng mùa lúa chín và văn hóa bản địa.',
+                story: 'Được kiến tạo qua hàng trăm năm bởi đôi bàn tay cần cù của đồng bào H’Mông, Dao Đỏ, những thửa ruộng bậc thang uốn lượn quanh sườn núi Hoàng Liên Sơn như những nấc thang vươn tới bầu trời. Không khí se lạnh cùng mùi khói bếp chiều từ các bản làng tạo nên sự ấm áp khó quên.',
+                bestTime: 'Tháng 9 – Tháng 10 (Mùa lúa chín vàng) hoặc Tháng 3 – Tháng 4 (Mùa hoa đỗ quyên)',
+                experiences: [
+                    'Đi bộ xuyên bản Lao Chải – Tả Van ngắm thung lũng Mường Hoa',
+                    'Chinh phục nóc nhà Đông Dương Fansipan trong biển mây',
+                    'Trải nghiệm tắm lá thuốc cổ truyền của người Dao Đỏ'
+                ],
+                cuisine: 'Thắng cố, Cá hồi vân nướng, Lợn bản cắp nách, Cơm lam.'
+            },
+            {
+                id: 'ninh-binh',
+                name: 'Tràng An — Ninh Bình',
+                subtitle: 'Vịnh Hạ Long trên cạn giữa non nước cố đô',
+                region: 'bac',
+                regionLabel: 'Miền Bắc • Ninh Bình',
+                image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Dòng sông Ngô Đồng uốn lượn qua những dãy núi đá vôi trùng điệp và cánh đồng lúa vàng óng dưới chân Tam Cốc.',
+                story: 'Từng là kinh đô của nước Đại Cồ Việt thế kỷ X, Ninh Bình mang vẻ đẹp hòa quyện giữa di sản thiên nhiên và chiều sâu lịch sử. Ngồi trên chiếc thuyền nan nhỏ nghe tiếng mái chèo khua nước đều đặn giữa hang động thạch nhũ, mọi âu lo dường như tan biến.',
+                bestTime: 'Tháng 5 – Tháng 6 (Mùa lúa chín Tam Cốc) hoặc Tháng 1 – Tháng 3 (Lễ hội đầu xuân)',
+                experiences: [
+                    'Ngồi thuyền nan khám phá quần thể danh thắng Tràng An',
+                    'Leo 500 bậc đá đỉnh Hang Múa thu trọn toàn cảnh Tam Cốc',
+                    'Viếng thăm cố đô Hoa Lư và chùa Bái Đính thanh tịnh'
+                ],
+                cuisine: 'Cơm cháy Ninh Bình, Thịt dê núi tái chanh, Gỏi cá nhệch Kim Sơn.'
+            },
+            {
+                id: 'hue',
+                name: 'Cố đô Huế',
+                subtitle: 'Vẻ đẹp kinh kỳ trầm mặc bên dòng sông Hương',
+                region: 'trung',
+                regionLabel: 'Miền Trung • Thừa Thiên Huế',
+                image: 'https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Mái ngói Hoàng Thành uy nghiêm, những lăng tẩm cổ kính ẩn mình dưới tán thông reo và giọng hò Huế ngọt ngào sâu lắng.',
+                story: 'Huế mang trong mình cốt cách điềm đạm, thơ mộng như một bài thơ cổ. Dòng sông Hương xanh biếc lững lờ trôi qua thành phố, soi bóng cầu Trường Tiền và chùa Thiên Mụ. Đến Huế là để sống chậm lại, thưởng thức chén trà cung đình và cảm nhận nét tinh hoa văn hóa triều Nguyễn.',
+                bestTime: 'Tháng 1 – Tháng 4 (Tiết trời xuân mát mẻ, nắng dịu)',
+                experiences: [
+                    'Tham quan Đại Nội Huế và các lăng tẩm Tự Đức, Minh Mạng',
+                    'Nghe ca Huế trên thuyền rồng sông Hương vào buổi tối',
+                    'Dạo bước dưới hàng phượng vĩ và ghé thăm làng hương Thủy Xuân'
+                ],
+                cuisine: 'Bún bò Huế, Cơm hến, Bánh bèo – nậm – lọc, Chè hạt sen long nhãn.'
+            },
+            {
+                id: 'hoi-an',
+                name: 'Phố cổ Hội An',
+                subtitle: 'Thương cảng vàng son rực rỡ ánh đèn lồng',
+                region: 'trung',
+                regionLabel: 'Miền Trung • Quảng Nam',
+                image: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Những bức tường vàng nghệ đặc trưng, giàn hoa giấy rực rỡ và dòng sông Hoài lung linh ánh hoa đăng mỗi đêm về.',
+                story: 'Từng là thương cảng quốc tế sầm uất bậc nhất Đông Nam Á thế kỷ XVII, Hội An đến nay vẫn giữ nguyên vẹn quần thể kiến trúc cổ giao thoa Việt – Hoa – Nhật. Không tiếng còi xe ồn ào, phố Hội đón bước chân du khách bằng sự nồng hậu, bình yên như trở về nhà.',
+                bestTime: 'Tháng 2 – Tháng 4 (Khô ráo, nắng nhẹ, ít mưa)',
+                experiences: [
+                    'Thả đèn hoa đăng trên sông Hoài vào đêm rằm âm lịch',
+                    'Thưởng trà trên tầng thượng những quán cà phê mái ngói cổ',
+                    'Đạp xe ra làng rau Trà Quế và biển An Bàng buổi chiều tà'
+                ],
+                cuisine: 'Cao lầu Hội An, Mì Quảng, Bánh mì Phượng, Nước mót thảo mộc.'
+            },
+            {
+                id: 'da-lat',
+                name: 'Thành phố Đà Lạt',
+                subtitle: 'Xứ sở sương mù, rừng thông & những bản tình ca',
+                region: 'trung',
+                regionLabel: 'Tây Nguyên • Lâm Đồng',
+                image: 'https://images.unsplash.com/photo-1558383817-dd4e6c7b881f?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Những biệt thự Pháp cổ ẩn mình trong rừng thông reo, hồ Xuân Hương tĩnh lặng và hương thơm dịu dàng của muôn loài hoa.',
+                story: 'Nằm trên cao nguyên Lâm Viên ở độ cao 1.500m, Đà Lạt quanh năm khoác lên mình chiếc áo khí hậu ôn hòa dịu mát. Vẻ đẹp của Đà Lạt nằm ở những con dốc nhỏ quanh co, buổi sáng ngồi bên bếp lửa hồng nhâm nhi ly sữa đậu nành nóng giữa màn sương giăng.',
+                bestTime: 'Tháng 11 – Tháng 4 (Mùa khô, nắng ấm, mùa hoa mai anh đào & dã quỳ)',
+                experiences: [
+                    'Săn mây sớm trên đồi chè Cầu Đất giữa rừng thông bạt ngàn',
+                    'Dạo bước quanh hồ Xuân Hương và thăm ga xe lửa cổ Đà Lạt',
+                    'Thưởng thức cà phê bên thung lũng ngắm hoàng hôn buông xuống'
+                ],
+                cuisine: 'Bánh căn Đà Lạt, Lẩu gà lá é, Bánh ướt lòng gà, Dâu tây & trà Atisô.'
+            },
+            {
+                id: 'phu-quoc',
+                name: 'Đảo Ngọc Phú Quốc',
+                subtitle: 'Biển xanh cát trắng & hoàng hôn rực rỡ phương Nam',
+                region: 'nam',
+                regionLabel: 'Miền Nam • Kiên Giang',
+                image: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Làn nước biển trong vắt nhìn thấu đáy, những rặng dừa nghiêng bóng bên Bãi Sao và sắc cam tím kỳ ảo lúc mặt trời lặn.',
+                story: 'Là hòn đảo lớn nhất Việt Nam nằm trong vịnh Thái Lan, Phú Quốc không chỉ có thiên nhiên biển đảo trù phú mà còn nổi tiếng với nghề làm nước mắm truyền thống hàng trăm năm tuổi và những vườn tiêu xanh mướt. Một nơi lý tưởng để tái tạo năng lượng trong sự tĩnh tại.',
+                bestTime: 'Tháng 11 – Tháng 4 (Mùa khô, biển lặng, nắng đẹp nhất trong năm)',
+                experiences: [
+                    'Ngắm hoàng hôn buông xuống mặt biển tại Dinh Cậu hoặc Bãi Trường',
+                    'Lặn ngắm san hô tại quần đảo An Thới phía Nam đảo',
+                    'Ghé thăm làng chài Hàm Ninh thưởng thức hải sản tươi ngon'
+                ],
+                cuisine: 'Gỏi cá trích Phú Quốc, Ghẹ Hàm Ninh, Bún quậy Kiến Xây, Nhum nướng mỡ hành.'
+            }
+        ];
+
+        // Render danh sách thẻ địa danh
+        const gridContainer = document.getElementById('destinations-grid');
+
+        function renderDestinations(regionFilter = 'all') {
+            gridContainer.innerHTML = '';
+            const filtered = regionFilter === 'all' 
+                ? destinations 
+                : destinations.filter(item => item.region === regionFilter);
+
+            filtered.forEach((place, index) => {
+                const card = document.createElement('article');
+                card.className = 'group bg-paper rounded-3xl overflow-hidden border border-borderWarm hover:border-terracotta/50 transition-all duration-500 flex flex-col justify-between shadow-sm hover:shadow-md';
+                card.style.animationDelay = `${index * 80}ms`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative overflow-hidden aspect-[16/10] bg-sand cursor-pointer" onclick="openModal('${place.id}')">
+                            <img 
+                                src="${place.image}" 
+                                alt="${place.name}" 
+                                loading="lazy"
+                                onerror="this.onerror=null; this.src='https://placehold.co/900x560/EFECE6/2C2926?text=${encodeURIComponent(place.name)}';"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute top-4 left-4">
+                                <span class="px-3.5 py-1.5 rounded-full bg-paper/90 backdrop-blur-md text-[11px] uppercase tracking-widest text-charcoal font-medium border border-borderWarm/60">
+                                    ${place.regionLabel}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Content Body -->
+                        <div class="p-7 sm:p-9">
+                            <p class="text-xs italic font-serif text-terracotta text-base mb-1">${place.subtitle}</p>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal group-hover:text-terracotta transition-colors cursor-pointer" onclick="openModal('${place.id}')">
+                                ${place.name}
+                            </h3>
+                            <p class="text-muted text-sm font-light leading-relaxed mt-3 line-clamp-3">
+                                ${place.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-7 sm:px-9 pb-7 pt-4 border-t border-borderWarm/60 flex items-center justify-between">
+                        <div class="text-xs text-muted font-light">
+                            <span class="text-charcoal font-medium">Mùa đẹp:</span> ${place.bestTime.split('(')[0]}
+                        </div>
+                        <button onclick="openModal('${place.id}')" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-medium text-charcoal hover:text-terracotta transition-colors py-2">
+                            <span>Khám phá chi tiết</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // Xử lý bộ lọc vùng miền
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-charcoal', 'text-paper', 'shadow-sm');
+                    b.classList.add('bg-sand', 'text-charcoal');
+                });
+                btn.classList.remove('bg-sand', 'text-charcoal');
+                btn.classList.add('bg-charcoal', 'text-paper', 'shadow-sm');
+
+                const selectedRegion = btn.getAttribute('data-region');
+                renderDestinations(selectedRegion);
+            });
+        });
+
+        // Mở Modal chi tiết địa danh
+        const modal = document.getElementById('destination-modal');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(placeId) {
+            const place = destinations.find(d => d.id === placeId);
+            if (!place) return;
+
+            modalBody.innerHTML = `
+                <div class="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-sand">
+                    <img 
+                        src="${place.image}" 
+                        alt="${place.name}" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/1200x500/EFECE6/2C2926?text=${encodeURIComponent(place.name)}';"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+
+                <div class="p-6 sm:p-12 space-y-8">
+                    <!-- Header -->
+                    <div class="border-b border-borderWarm pb-6">
+                        <span class="text-xs uppercase tracking-widestPlus text-terracotta font-medium">${place.regionLabel}</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-2">${place.name}</h2>
+                        <p class="font-serif italic text-xl text-muted mt-1">${place.subtitle}</p>
+                    </div>
+
+                    <!-- Cultural Story -->
+                    <div class="space-y-3">
+                        <h4 class="text-xs uppercase tracking-widest text-charcoal font-semibold">Câu chuyện & Hồn đất</h4>
+                        <p class="text-charcoal/90 text-base font-light leading-relaxed">
+                            ${place.story}
+                        </p>
+                    </div>
+
+                    <!-- Two Column Info -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-sand/70 p-6 sm:p-8 rounded-2xl border border-borderWarm">
+                        <div>
+                            <h5 class="text-xs uppercase tracking-widest text-terracotta font-semibold mb-2">Thời điểm lý tưởng</h5>
+                            <p class="text-sm text-charcoal font-light leading-relaxed">${place.bestTime}</p>
+                        </div>
+                        <div>
+                            <h5 class="text-xs uppercase tracking-widest text-moss font-semibold mb-2">Ẩm thực nên thử</h5>
+                            <p class="text-sm text-charcoal font-light leading-relaxed">${place.cuisine}</p>
+                        </div>
+                    </div>
+
+                    <!-- Signature Experiences -->
+                    <div class="space-y-4">
+                        <h4 class="text-xs uppercase tracking-widest text-charcoal font-semibold">Trải nghiệm không nên bỏ lỡ</h4>
+                        <ul class="space-y-3">
+                            ${place.experiences.map(exp => `
+                                <li class="flex items-start gap-3 text-sm sm:text-base text-charcoal/90 font-light">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2.5 shrink-0"></span>
+                                    <span>${exp}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- Footer Actions -->
+                    <div class="pt-6 border-t border-borderWarm flex flex-wrap items-center justify-between gap-4">
+                        <button onclick="savePlaceToNote('${place.name}')" class="px-6 py-3 rounded-full bg-charcoal text-paper text-xs uppercase tracking-widest hover:bg-terracotta transition-colors">
+                            + Lưu vào danh sách yêu thích
+                        </button>
+                        <button onclick="closeModal()" class="px-6 py-3 rounded-full border border-borderWarm text-xs uppercase tracking-widest text-muted hover:text-charcoal transition-colors">
+                            Đóng bài viết
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Đóng modal bằng phím ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Hệ thống thông báo nhẹ nhàng (Toast) thay thế alert()
+        let toastTimeout;
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+
+        function savePlaceToNote(placeName) {
+            showToast(`Đã lưu "${placeName}" vào sổ tay hành trình của bạn.`);
+        }
+
+        function openItineraryNote() {
+            showToast('Đã sao chép gợi ý hành trình 10 ngày xuyên Việt.');
+        }
+
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            if (emailInput.value.trim()) {
+                showToast('Cảm ơn bạn đã đồng hành cùng Dấu Ấn Việt!');
+                emailInput.value = '';
+            }
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tự động đóng menu mobile khi nhấn vào link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Khởi tạo danh sách địa danh ban đầu
+        renderDestinations('all');
+    </script>
+</body>
+</html>
